@@ -11,8 +11,10 @@
     .wrap { max-width: 960px; margin: 0 auto; padding: 36px 20px 64px; }
     .nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
     .brand { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em; }
-    .links a { color: var(--muted); text-decoration: none; margin-left: 16px; font-size: 0.95rem; }
-    .links a:hover { color: var(--text); }
+    .links { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .links a, .links button { color: var(--muted); text-decoration: none; font-size: 0.95rem; background: none; border: 0; cursor: pointer; padding: 0; font-family: inherit; }
+    .links a:hover, .links button:hover { color: var(--text); }
+    .donate-pill { background: rgba(34,197,94,.14) !important; color: var(--accent2) !important; border: 1px solid rgba(34,197,94,.4) !important; padding: 6px 12px !important; border-radius: 999px; font-weight: 600; }
     .hero { background: linear-gradient(135deg, #111827, #0f172a); border: 1px solid var(--border); border-radius: 18px; padding: 32px; margin-bottom: 24px; }
     h1 { margin: 0 0 10px; font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.15; }
     .hero p { margin: 0 0 20px; color: var(--muted); max-width: 68ch; }
@@ -29,6 +31,15 @@
     input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: #090d16; color: var(--text); }
     pre { background: #090d16; border: 1px solid var(--border); border-radius: 12px; padding: 14px; overflow-x: auto; color: #bae6fd; font-size: 0.88rem; }
     .tag { display: inline-block; font-size: 0.78rem; color: var(--accent2); border: 1px solid rgba(34,197,94,.35); padding: 2px 8px; border-radius: 999px; margin-bottom: 10px; }
+
+    /* About & Donate Modal */
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.72); backdrop-filter: blur(4px); align-items: center; justify-content: center; padding: 20px; z-index: 50; }
+    .modal-bg.open { display: flex; }
+    .modal { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; max-width: 480px; width: 100%; padding: 24px; position: relative; }
+    .modal h2 { margin: 0 0 10px; font-size: 1.3rem; }
+    .modal p { margin: 0 0 12px; color: var(--muted); font-size: 0.95rem; }
+    .close-btn { position: absolute; top: 14px; right: 16px; background: none; border: 0; color: var(--muted); font-size: 1.4rem; cursor: pointer; }
+    .close-btn:hover { color: var(--text); }
   </style>
 </head>
 <body>
@@ -38,17 +49,18 @@
       <div class="links">
         <a href="#credits">Credits</a>
         <a href="#claim">Claim Credit</a>
+        <button type="button" class="donate-pill" onclick="toggleModal(true)">About &amp; Donate</button>
         <a href="https://github.com/prashantdev13/open-agent-canvas" target="_blank" rel="noreferrer">GitHub</a>
       </div>
     </nav>
 
     <section class="hero">
       <span class="tag">Open Sandbox</span>
-      <h1>Build agents, apps, and remixes in one shared repo.</h1>
-      <p>No gatekeeping. Drop your AI agent inside <code>agents/</code>, your app inside <code>apps/</code>, log your activity in <code>logs/activity.md</code>, and add your credit with proof in <code>CREDITS.md</code>.</p>
+      <h1>Build agents, mix them together, and upgrade anything.</h1>
+      <p>No gatekeeping. Drop your AI agent inside <code>agents/</code>, combine existing agents to build bigger tools inside <code>apps/</code>, log your activity in <code>logs/activity.md</code>, and add your credit with proof in <code>CREDITS.md</code>.</p>
       <div class="btns">
         <a class="btn btn-primary" href="https://github.com/prashantdev13/open-agent-canvas" target="_blank" rel="noreferrer">Open Repo</a>
-        <a class="btn btn-ghost" href="#claim">Generate Credit Line</a>
+        <button class="btn btn-ghost" type="button" onclick="toggleModal(true)">About &amp; Donate</button>
       </div>
     </section>
 
@@ -59,7 +71,7 @@
       </div>
       <div class="card">
         <h2>apps/</h2>
-        <p>Ship mini web tools, demos, or UIs alongside agents in the same canvas.</p>
+        <p>Combine multiple agents into new web tools, demos, or upgraded apps.</p>
       </div>
       <div class="card">
         <h2>CREDITS.md</h2>
@@ -67,7 +79,7 @@
       </div>
       <div class="card">
         <h2>logs/activity.md</h2>
-        <p>Chronological log of edits, agents, remixes, and PRs across the repo.</p>
+        <p>Chronological log of edits, agents, remixes, and upgrades across the repo.</p>
       </div>
     </section>
 
@@ -98,7 +110,24 @@
     </section>
   </div>
 
+  <!-- About & Donate Popup -->
+  <div id="aboutModal" class="modal-bg" onclick="if(event.target===this) toggleModal(false)">
+    <div class="modal">
+      <button class="close-btn" type="button" onclick="toggleModal(false)" aria-label="Close">&times;</button>
+      <h2>About open-agent-canvas</h2>
+      <p>This is an open community sandbox. Anyone can add their own AI agent, upgrade existing ones, or combine multiple agents together to create something bigger.</p>
+      <p><strong>Support / Donations:</strong> Want to help keep this project growing? You can support via GitHub Issues/Discussions or reach out on GitHub to add your sponsor/donation link.</p>
+      <div class="btns" style="margin-top:16px;">
+        <a class="btn btn-primary" href="https://github.com/prashantdev13/open-agent-canvas/issues" target="_blank" rel="noreferrer">Open an Issue / Idea</a>
+        <button class="btn btn-ghost" type="button" onclick="toggleModal(false)">Close</button>
+      </div>
+    </div>
+  </div>
+
   <script>
+    function toggleModal(open) {
+      document.getElementById('aboutModal').classList.toggle('open', open);
+    }
     function makeLine() {
       const u = (document.getElementById('user').value || 'your_username').trim();
       const a = (document.getElementById('added').value || 'agents/my-agent').trim();
