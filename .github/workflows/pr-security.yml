@@ -1,0 +1,49 @@
+﻿name: PR Security Check
+
+on:
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  check-scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Scan package.json lifecycle scripts
+        shell: bash
+        run: |
+          python3 - <<'EOF'
+          import glob, json, sys
+
+          risky_keys = {"preinstall", "install", "postinstall", "preuninstall", "postuninstall"}
+          flagged = []
+
+          for path in glob.glob("**/package.json", recursive=True):
+              if "node_modules" in path:
+                  continue
+              try:
+                  data = json.load(open(path, encoding="utf-8"))
+              except Exception as e:
+                  flagged.append(f"{path}: invalid JSON ({e})")
+                  continue
+              scripts = data.get("scripts") or {}
+              for k in risky_keys:
+                  if k in scripts:
+                      flagged.append(f"{path}: risky script '{k}' -> {scripts[k]}")
+
+          if flagged:
+              print("FLAGGED SCRIPTS FOUND:")
+              for item in flagged:
+                  print(" -", item)
+              sys.exit(1)
+          print("No risky lifecycle scripts found.")
+          EOF
+
+      - name: Scan for common shell download/exec patterns
+        shell: bash
+        run: |
+          if grep -rnE "curl.*\|.*sh|wget.*\|.*sh|Invoke-Expression|iex\s|EncodedCommand|-enc\s" agents apps 2>/dev/null; then
+            echo "Suspicious execution pattern found."
+            exit 1
+          fi
