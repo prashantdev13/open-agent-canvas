@@ -35,7 +35,8 @@
   <script>
     (async () => {
       const data = await loadBoardData();
-      renderStats(document.getElementById("stats"), data.items);
+      const pulse = await fetchRepoPulse(data.repo);
+      renderStats(document.getElementById("stats"), data.items, pulse);
       const grid = document.getElementById("board-grid");
       let current = "all";
 
@@ -65,3 +66,4 @@
   </script>
 </body>
 </html>
+
