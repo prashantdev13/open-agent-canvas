@@ -1,0 +1,67 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Progress Board — open-agent-canvas</title>
+  <link rel="stylesheet" href="assets/site.css" />
+</head>
+<body>
+  <nav class="nav">
+    <strong>open-agent-canvas</strong>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="board.html" class="active">Progress Board</a>
+      <a href="credits.html">Credits</a>
+      <a href="agents.html">Agents & Combos</a>
+      <a href="about.html">About & Donate</a>
+    </div>
+  </nav>
+  <main class="wrap">
+    <section class="hero">
+      <h1>Live Progress & Contribution Board</h1>
+      <p>किसका काम चल रहा है, कितना पूरा हुआ है, और कितने स्लॉट अभी बाकी हैं — सब यहाँ ट्रैक होगा।</p>
+    </section>
+    <div id="stats" class="stats"></div>
+    <div class="filters">
+      <button class="filter active" data-filter="all">All</button>
+      <button class="filter" data-filter="done">Completed</button>
+      <button class="filter" data-filter="wip">In Progress</button>
+      <button class="filter" data-filter="open">Not Started</button>
+    </div>
+    <div id="board-grid" class="grid"></div>
+  </main>
+  <script src="assets/site.js"></script>
+  <script>
+    (async () => {
+      const data = await loadBoardData();
+      renderStats(document.getElementById("stats"), data.items);
+      const grid = document.getElementById("board-grid");
+      let current = "all";
+
+      function draw() {
+        const list = current === "all" ? data.items : data.items.filter(x => x.status === current);
+        grid.innerHTML = list.map(item => `
+          <div class="card">
+            <span class="badge ${item.status}">${item.status.toUpperCase()}</span>
+            <h3>${item.scope}</h3>
+            <p><strong>Owner:</strong> ${item.contributor} · <code>${item.folder}</code></p>
+            <p><strong>Completion:</strong> ${item.progress}%</p>
+            <div class="bar"><span style="width:${item.progress}%"></span></div>
+          </div>
+        `).join("");
+      }
+
+      document.querySelectorAll("button.filter").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("button.filter").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          current = btn.dataset.filter;
+          draw();
+        });
+      });
+      draw();
+    })();
+  </script>
+</body>
+</html>

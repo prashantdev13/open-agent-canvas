@@ -1,0 +1,46 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Credits — open-agent-canvas</title>
+  <link rel="stylesheet" href="assets/site.css" />
+</head>
+<body>
+  <nav class="nav">
+    <strong>open-agent-canvas</strong>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="board.html">Progress Board</a>
+      <a href="credits.html" class="active">Credits</a>
+      <a href="agents.html">Agents & Combos</a>
+      <a href="about.html">About & Donate</a>
+    </div>
+  </nav>
+  <main class="wrap">
+    <h1>Credits & Proof Log</h1>
+    <p>हर credit किसी real PR, diff या merged agent proof से जुड़ा होना चाहिए।</p>
+    <table>
+      <thead><tr><th>Contributor</th><th>Scope</th><th>Status</th><th>Proof</th></tr></thead>
+      <tbody id="credits-rows"></tbody>
+    </table>
+  </main>
+  <script src="assets/site.js"></script>
+  <script>
+    (async () => {
+      const data = await loadBoardData();
+      const rows = document.getElementById("credits-rows");
+      rows.innerHTML = data.items
+        .filter(x => x.status === "done" || x.proof)
+        .map(x => `
+          <tr>
+            <td>${x.contributor}</td>
+            <td><code>${x.folder}</code> — ${x.scope}</td>
+            <td><span class="badge ${x.status}">${x.status}</span></td>
+            <td>${x.proof ? `<a href="${x.proof}" target="_blank" rel="noreferrer">View Proof</a>` : "Pending"}</td>
+          </tr>
+        `).join("");
+    })();
+  </script>
+</body>
+</html>

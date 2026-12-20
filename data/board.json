@@ -1,0 +1,29 @@
+﻿{
+  "repo": "prashantdev13/open-agent-canvas",
+  "items": [
+    {
+      "contributor": "prashantdev13",
+      "scope": "security-and-overlap-ci",
+      "folder": ".github/workflows",
+      "status": "done",
+      "progress": 100,
+      "proof": "https://github.com/prashantdev13/open-agent-canvas"
+    },
+    {
+      "contributor": "unclaimed",
+      "scope": "research-summarizer-combo",
+      "folder": "apps/research-summarizer",
+      "status": "open",
+      "progress": 0,
+      "proof": ""
+    },
+    {
+      "contributor": "community-slot",
+      "scope": "pdf-router-agent",
+      "folder": "agents/pdf-router",
+      "status": "wip",
+      "progress": 45,
+      "proof": ""
+    }
+  ]
+}
