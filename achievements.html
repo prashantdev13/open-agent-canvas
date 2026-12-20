@@ -1,0 +1,66 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Achievements — open-agent-canvas</title>
+  <link rel="stylesheet" href="assets/site.css" />
+</head>
+<body>
+  <nav class="nav">
+    <strong>open-agent-canvas</strong>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="board.html">Progress Board</a>
+      <a href="achievements.html" class="active">Achievements</a>
+      <a href="credits.html">Credits</a>
+      <a href="agents.html">Agents & Combos</a>
+      <a href="about.html">About & Donate</a>
+    </div>
+  </nav>
+  <main class="wrap">
+    <h1>Achievements & Builder Ranks</h1>
+    <p>हर merged PR और combo पर XP व achievements खुलते हैं — ताकि लोग सिर्फ़ कोड न डालें, अपना streak भी दिखा सकें।</p>
+    <div id="ach-grid" class="grid"></div>
+    <h2 style="margin-top:32px;">Leaderboard</h2>
+    <table>
+      <thead><tr><th>Builder</th><th>Rank</th><th>XP</th><th>Latest Badge</th></tr></thead>
+      <tbody id="lb-rows"></tbody>
+    </table>
+  </main>
+  <script src="assets/site.js"></script>
+  <script>
+    (async () => {
+      const data = await loadBoardData();
+      const repoUrl = `https://github.com/${data.repo}`;
+      document.getElementById("ach-grid").innerHTML = (data.achievements || []).map(a => `
+        <div class="card">
+          <span class="badge ${a.unlocked ? "done" : "open"}">${a.unlocked ? "UNLOCKED" : "OPEN QUEST"}</span>
+          <h3>${a.title}</h3>
+          <p>${a.rule}</p>
+          <p><strong>Holder:</strong> ${a.holder}</p>
+        </div>
+      `).join("");
+
+      const map = new Map();
+      for (const item of data.items) {
+        if (item.contributor === "unclaimed") continue;
+        const cur = map.get(item.contributor) || { xp: 0, badge: item.badge };
+        cur.xp += Number(item.xp) || 0;
+        if (item.status === "done") cur.badge = item.badge;
+        map.set(item.contributor, cur);
+      }
+
+      const rows = [...map.entries()].sort((a, b) => b[1].xp - a[1].xp);
+      document.getElementById("lb-rows").innerHTML = rows.map(([name, info]) => `
+        <tr>
+          <td>${name}</td>
+          <td>${getRank(info.xp)}</td>
+          <td>${info.xp} XP</td>
+          <td>${info.badge} <button class="filter" onclick="navigator.clipboard?.writeText('I hit ${getRank(info.xp)} (${info.xp} XP) on open-agent-canvas! ★ ${repoUrl}')">Copy Share</button></td>
+        </tr>
+      `).join("");
+    })();
+  </script>
+</body>
+</html>

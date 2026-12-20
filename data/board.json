@@ -1,5 +1,36 @@
 ﻿{
   "repo": "prashantdev13/open-agent-canvas",
+  "pages_url": "https://prashantdev13.github.io/open-agent-canvas/",
+  "achievements": [
+    {
+      "id": "first-ship",
+      "title": "First Ship",
+      "rule": "Merge your first verified PR in agents/ or apps/",
+      "unlocked": true,
+      "holder": "prashantdev13"
+    },
+    {
+      "id": "combo-architect",
+      "title": "Combo Architect",
+      "rule": "Combine 2+ agents into a working workflow inside apps/",
+      "unlocked": false,
+      "holder": "Open Slot"
+    },
+    {
+      "id": "clean-ci",
+      "title": "Clean CI Streak",
+      "rule": "Pass security check with zero overlap warnings",
+      "unlocked": true,
+      "holder": "prashantdev13"
+    },
+    {
+      "id": "star-catalyst",
+      "title": "Star Catalyst",
+      "rule": "Star the repo after shipping and bring 1 builder via proof link",
+      "unlocked": false,
+      "holder": "Open Slot"
+    }
+  ],
   "items": [
     {
       "contributor": "prashantdev13",
@@ -7,6 +38,8 @@
       "folder": ".github/workflows",
       "status": "done",
       "progress": 100,
+      "xp": 250,
+      "badge": "Clean CI Streak",
       "proof": "https://github.com/prashantdev13/open-agent-canvas"
     },
     {
@@ -15,6 +48,8 @@
       "folder": "apps/research-summarizer",
       "status": "open",
       "progress": 0,
+      "xp": 300,
+      "badge": "Combo Architect",
       "proof": ""
     },
     {
@@ -23,6 +58,8 @@
       "folder": "agents/pdf-router",
       "status": "wip",
       "progress": 45,
+      "xp": 150,
+      "badge": "First Ship",
       "proof": ""
     }
   ]
