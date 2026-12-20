@@ -45,7 +45,7 @@
     <section class="hero">
       <span class="tag">Open Sandbox</span>
       <h1>Build agents, apps, and remixes in one shared repo.</h1>
-      <p>No gatekeeping. Drop your AI agent inside <code>agents/</code>, your app inside <code>apps/</code>, log your activity in <code>logs/activity.md</code>, and put your credit in <code>CREDITS.md</code>.</p>
+      <p>No gatekeeping. Drop your AI agent inside <code>agents/</code>, your app inside <code>apps/</code>, log your activity in <code>logs/activity.md</code>, and add your credit with proof in <code>CREDITS.md</code>.</p>
       <div class="btns">
         <a class="btn btn-primary" href="https://github.com/prashantdev13/open-agent-canvas" target="_blank" rel="noreferrer">Open Repo</a>
         <a class="btn btn-ghost" href="#claim">Generate Credit Line</a>
@@ -63,7 +63,7 @@
       </div>
       <div class="card">
         <h2>CREDITS.md</h2>
-        <p>Every contributor records their name/handle, what they added, and their link.</p>
+        <p>Every contributor records their GitHub username, what they added, and a proof link.</p>
       </div>
       <div class="card">
         <h2>logs/activity.md</h2>
@@ -75,36 +75,36 @@
       <h2>Credits</h2>
       <div class="grid" style="margin-top:12px;margin-bottom:0;">
         <div class="card">
-          <h2>Prashant Sagar</h2>
-          <p>Creator &amp; Repo Setup · <a href="https://github.com/prashantdev13" style="color:#7dd3fc;">prashantdev13</a></p>
+          <h2>prashantdev13</h2>
+          <p>Creator &amp; Repo Setup · <a href="https://github.com/prashantdev13/open-agent-canvas" style="color:#7dd3fc;">View Repo</a></p>
         </div>
       </div>
     </section>
 
     <section id="claim" class="box">
-      <h2>Claim Credit / Log Line Generator</h2>
-      <p style="color:var(--muted);margin:4px 0 0;">Fill this to generate markdown lines for <code>CREDITS.md</code> and <code>logs/activity.md</code>.</p>
+      <h2>Claim Credit / Proof Generator</h2>
+      <p style="color:var(--muted);margin:4px 0 0;">Enter your GitHub username, what you added, and the exact GitHub link (folder, commit, or PR) as proof.</p>
       <div class="row">
-        <input id="name" placeholder="Name or @handle" />
+        <input id="user" placeholder="GitHub username (e.g. rahul_dev)" />
         <input id="added" placeholder="What you added (e.g. agents/weather-bot)" />
-        <input id="link" placeholder="Profile or PR URL" />
+        <input id="proof" placeholder="GitHub Proof URL (folder / commit / PR link)" />
       </div>
       <div style="margin-top:12px;">
         <button class="btn btn-primary" type="button" onclick="makeLine()">Generate Markdown</button>
       </div>
-      <pre id="out">| Name / Handle | Added | Link |
+      <pre id="out">| GitHub Username | Added | Proof Link (Repo Folder / PR) |
 |---|---|---|
-| YourName | agents/my-agent | https://github.com/you |</pre>
+| your_username | agents/my-agent | https://github.com/prashantdev13/open-agent-canvas/tree/main/agents/my-agent |</pre>
     </section>
   </div>
 
   <script>
     function makeLine() {
-      const n = (document.getElementById('name').value || 'YourName').trim();
+      const u = (document.getElementById('user').value || 'your_username').trim();
       const a = (document.getElementById('added').value || 'agents/my-agent').trim();
-      const l = (document.getElementById('link').value || 'https://github.com/prashantdev13/open-agent-canvas').trim();
+      const p = (document.getElementById('proof').value || 'https://github.com/prashantdev13/open-agent-canvas/tree/main/agents/my-agent').trim();
       document.getElementById('out').textContent =
-        `| ${n} | ${a} | ${l} |\n\nLog entry:\n- ${n} added ${a} (${l})`;
+        `| ${u} | ${a} | ${p} |\n\nLog entry:\n- ${u} added ${a} (${p})`;
     }
   </script>
 </body>

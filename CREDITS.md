@@ -1,4 +1,4 @@
 ﻿# Credits
-| Name / Handle | Added | Link |
+| GitHub Username | Added | Proof Link (Repo Folder / PR) |
 |---|---|---|
-| Prashant | Repo setup | https://github.com/prashantdev13/open-agent-canvas |
+| prashantdev13 | Repo setup | https://github.com/prashantdev13/open-agent-canvas |
